@@ -1,8 +1,0 @@
-$kind: http-request
-url: "http://127.0.0.1:8000/api/balance?type={{transactionType}}&from={{dateFrom}}&to={{dateTo}}"
-method: "GET"
-headers:
-  "Accept": "application/json"
-  "Authorization": "Bearer {{activeToken}}"
-description: "Filter type/from/to dapat diubah lewat collection variables."
-order: 34000

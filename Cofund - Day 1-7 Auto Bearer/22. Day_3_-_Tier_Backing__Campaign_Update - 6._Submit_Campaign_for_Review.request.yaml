@@ -1,8 +1,0 @@
-$kind: http-request
-url: "http://127.0.0.1:8000/api/campaigns/{{campaignId}}/submit"
-method: "POST"
-headers:
-  "Accept": "application/json"
-  "Authorization": "Bearer {{activeToken}}"
-description: "Kirim draft setelah minimal satu tier dan satu foto tersedia."
-order: 22000

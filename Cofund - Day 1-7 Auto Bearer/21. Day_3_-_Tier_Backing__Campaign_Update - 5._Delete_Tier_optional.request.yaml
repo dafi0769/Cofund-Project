@@ -1,8 +1,0 @@
-$kind: http-request
-url: "http://127.0.0.1:8000/api/campaign-tiers/{{tierId}}"
-method: "DELETE"
-headers:
-  "Accept": "application/json"
-  "Authorization": "Bearer {{activeToken}}"
-description: "Creator pemilik; tier tidak boleh sudah dipakai backing."
-order: 21000

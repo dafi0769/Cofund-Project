@@ -1,8 +1,0 @@
-$kind: http-request
-url: "http://127.0.0.1:8000/api/notifications/{{notificationId}}/read"
-method: "PATCH"
-headers:
-  "Accept": "application/json"
-  "Authorization": "Bearer {{activeToken}}"
-description: "Hanya notifikasi milik akun aktif yang dapat ditandai dibaca."
-order: 50000
