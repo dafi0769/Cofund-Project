@@ -1,0 +1,14 @@
+$kind: http-request
+url: "http://127.0.0.1:8000/api/admin/creator-upgrade-requests/{{creatorUpgradeRequestId}}/approve"
+method: "POST"
+headers:
+  "Accept": "application/json"
+  "Authorization": "Bearer {{activeToken}}"
+description: "Login sebagai admin, jalankan Creator Upgrade - Review Queue terlebih dahulu, lalu jalankan request ini untuk menyetujui permintaan pertama yang pending."
+scripts:
+  - type: "afterResponse"
+    code: |-
+      pm.test('Creator upgrade approved (200)', function () { pm.response.to.have.status(200); });
+      if (pm.response.code === 200) { const data = pm.response.json().data; pm.test('User now has creator role', function () { pm.expect(data.user.role).to.eql('creator'); }); }
+    language: "text/javascript"
+order: 62000

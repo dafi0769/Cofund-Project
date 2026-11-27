@@ -1,0 +1,30 @@
+$kind: http-request
+url: "http://127.0.0.1:8000/api/campaigns"
+method: "POST"
+headers:
+  "Accept": "application/json"
+  "Content-Type": "application/json"
+  "Authorization": "Bearer {{activeToken}}"
+body:
+  type: json
+  content: |-
+    {
+      "category_id": "{{categoryId}}",
+      "title": "{{campaignTitle}}",
+      "slug": "{{campaignSlug}}",
+      "description": "{{campaignDescription}}",
+      "target_amount": "{{targetAmount}}",
+      "deadline": "{{campaignDeadline}}",
+      "video_url": "{{videoUrl}}",
+      "photos": [
+        "{{photoUrl}}"
+      ]
+    }
+description: "Bearer otomatis. Isi deadline minimal H+7, target minimal Rp100.000, dan URL foto. Script menyimpan campaignId."
+scripts:
+  - type: "afterResponse"
+    code: |-
+      pm.test('Campaign draft created (201)', function () { pm.response.to.have.status(201); });
+      if (pm.response.code === 201) pm.collectionVariables.set('campaignId', String(pm.response.json().data.id));
+    language: "text/javascript"
+order: 11000

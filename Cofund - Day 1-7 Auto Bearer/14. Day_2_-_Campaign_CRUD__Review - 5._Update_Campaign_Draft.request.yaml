@@ -1,0 +1,15 @@
+$kind: http-request
+url: "http://127.0.0.1:8000/api/campaigns/{{campaignId}}"
+method: "PATCH"
+headers:
+  "Accept": "application/json"
+  "Content-Type": "application/json"
+  "Authorization": "Bearer {{activeToken}}"
+body:
+  type: json
+  content: |-
+    {
+      "title": "{{campaignTitle}}",
+      "description": "{{campaignDescription}}"
+    }
+order: 14000

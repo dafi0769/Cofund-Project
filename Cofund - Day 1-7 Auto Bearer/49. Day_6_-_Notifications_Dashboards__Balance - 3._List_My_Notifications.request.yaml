@@ -1,0 +1,13 @@
+$kind: http-request
+url: "http://127.0.0.1:8000/api/notifications"
+method: "GET"
+headers:
+  "Accept": "application/json"
+  "Authorization": "Bearer {{activeToken}}"
+scripts:
+  - type: "afterResponse"
+    code: |-
+      pm.test('Notifications load (200)', function () { pm.response.to.have.status(200); });
+      if (pm.response.code === 200) { const data = pm.response.json().data; const rows = Array.isArray(data) ? data : ((data && data.data) || []); if (rows.length) pm.collectionVariables.set('notificationId', String(rows[0].id)); }
+    language: "text/javascript"
+order: 49000

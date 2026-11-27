@@ -1,0 +1,185 @@
+{
+  "info": {
+    "name": "CoFund - Day 7 Admin",
+    "description": "Admin campaign review flow. Send Admin Login first to save adminToken automatically. Then list the review queue, inspect a campaign, and choose either Approve or Reject. Set adminEmail and adminPassword in a local Postman environment. Base URL is configurable through the baseUrl collection variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{adminToken}}", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api", "type": "string" },
+    { "key": "adminToken", "value": "", "type": "string" },
+    { "key": "adminEmail", "value": "", "type": "string" },
+    { "key": "adminPassword", "value": "", "type": "string" },
+    { "key": "campaignId", "value": "", "type": "string" },
+    { "key": "rejectNote", "value": "Mohon perbaiki informasi kampanye sebelum diajukan kembali.", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. Admin Login",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/login", "host": ["{{baseUrl}}"], "path": ["login"] },
+        "description": "Request ini tidak memakai bearer token. Setelah login berhasil dan role akun admin terdeteksi, token otomatis disimpan pada collection variable adminToken."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset('adminToken');",
+              "pm.test('Admin login succeeds (200)', function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "  const body = pm.response.json();",
+              "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+              "  const isAdmin = roles.includes('admin');",
+              "  pm.test('Logged-in account has admin role', function () { pm.expect(isAdmin).to.eql(true); });",
+              "  if (body.token && isAdmin) pm.collectionVariables.set('adminToken', body.token);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Admin Review Queue",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/campaigns?status=review", "host": ["{{baseUrl}}"], "path": ["campaigns"], "query": [{ "key": "status", "value": "review" }] },
+        "description": "Mengambil campaign berstatus review. Script otomatis menyimpan ID campaign review pertama ke campaignId."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Review queue loads (200)', function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "  const result = pm.response.json().data;",
+              "  const campaigns = Array.isArray(result) ? result : ((result && result.data) || []);",
+              "  pm.collectionVariables.unset('campaignId');",
+              "  if (campaigns.length) pm.collectionVariables.set('campaignId', String(campaigns[0].id));",
+              "  pm.test('Review queue response is a list', function () { pm.expect(campaigns).to.be.an('array'); });",
+              "  if (!campaigns.length) console.info('Belum ada campaign dengan status review.');",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Show Review Campaign",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/campaigns/{{campaignId}}", "host": ["{{baseUrl}}"], "path": ["campaigns", "{{campaignId}}"] },
+        "description": "Melihat detail campaign yang ID-nya disimpan oleh request Admin Review Queue."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Campaign detail loads (200)', function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) pm.test('Campaign is waiting for review', function () { pm.expect(pm.response.json().data.status).to.eql('review'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4A. Approve Campaign (pilih salah satu: approve ATAU reject)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/admin/campaigns/{{campaignId}}/approve", "host": ["{{baseUrl}}"], "path": ["admin", "campaigns", "{{campaignId}}", "approve"] },
+        "description": "Pilihan approve. Jangan jalankan request Reject untuk campaign yang sama setelah approve."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Campaign approval succeeds (200)', function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) pm.test('Campaign becomes active', function () { pm.expect(pm.response.json().data.status).to.eql('active'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4B. Reject Campaign (pilih salah satu: approve ATAU reject)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"note\": \"{{rejectNote}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/admin/campaigns/{{campaignId}}/reject", "host": ["{{baseUrl}}"], "path": ["admin", "campaigns", "{{campaignId}}", "reject"] },
+        "description": "Pilihan reject. Wajib ada alasan. Jangan jalankan request Approve untuk campaign yang sama setelah reject."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Campaign rejection succeeds (200)', function () { pm.response.to.have.status(200); });",
+              "if (pm.response.code === 200) {",
+              "  pm.test('Campaign returns to draft with a note', function () {",
+              "    pm.expect(pm.response.json().data.status).to.eql('draft');",
+              "    pm.expect(pm.response.json().data.review_note).to.eql(pm.collectionVariables.get('rejectNote'));",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Admin Logout",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/logout", "host": ["{{baseUrl}}"], "path": ["logout"] },
+        "description": "Logout menghapus token aktif lalu menghapus adminToken dari collection variables."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Admin logout succeeds (200)', function () { pm.response.to.have.status(200); });",
+              "pm.collectionVariables.unset('adminToken');"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

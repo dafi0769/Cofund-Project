@@ -1,0 +1,62 @@
+@baseUrl = http://127.0.0.1:8000/api
+@email = dafi11026@gmail.com
+@password = Password123!
+@categoryId = 1
+
+### Login: klik Send Request, lalu token dipakai otomatis di request berikutnya
+# @name login
+POST {{baseUrl}}/login
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### Cek kategori dan pastikan categoryId di atas memang ada
+GET {{baseUrl}}/categories
+Accept: application/json
+
+### Buat campaign (perlu akun creator/admin dan kategori yang ada)
+# @name createCampaign
+POST {{baseUrl}}/campaigns
+Authorization: Bearer {{login.response.body.token}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "category_id": {{categoryId}},
+  "title": "Demo Campaign Davi client",
+  "slug": "demo-campaign-davi-client",
+  "description": "Campaign untuk demonstrasi endpoint Day 2.",
+  "target_amount": 10000000,
+  "deadline": "2027-01-31",
+  "video_url": "https://www.youtube.com/watch?v=aYUCtzEfIZc",
+  "photos": ["https://example.com/campaign-photo.jpg"]
+}
+
+### Daftar campaign (pemilik akan melihat draft miliknya)
+GET {{baseUrl}}/campaigns
+Authorization: Bearer {{login.response.body.token}}
+Accept: application/json
+
+### Detail campaign yang baru dibuat
+GET {{baseUrl}}/campaigns/{{createCampaign.response.body.data.id}}
+Authorization: Bearer {{login.response.body.token}}
+Accept: application/json
+
+### Ubah campaign yang baru dibuat
+PUT {{baseUrl}}/campaigns/{{createCampaign.response.body.data.id}}
+Authorization: Bearer {{login.response.body.token}}
+Accept: application/json
+Content-Type: application/json
+
+{
+  "title": "Demo Campaign REST Client - Updated"
+}
+
+### Ambil detail lagi untuk menunjukkan hasil update
+GET {{baseUrl}}/campaigns/{{createCampaign.response.body.data.id}}
+Authorization: Bearer {{login.response.body.token}}
+Accept: application/json

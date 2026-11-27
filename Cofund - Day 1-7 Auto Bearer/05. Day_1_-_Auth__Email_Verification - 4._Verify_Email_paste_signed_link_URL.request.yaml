@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{verificationUrl}}"
+method: "GET"
+headers:
+  "Accept": "application/json"
+description: "Endpoint perlu signed URL dari email. Paste URL utuh ke variable verificationUrl; tidak memakai bearer."
+scripts:
+  - type: "afterResponse"
+    code: |-
+      pm.test('Verification link accepted', function () { pm.response.to.have.status(200); });
+    language: "text/javascript"
+order: 5000

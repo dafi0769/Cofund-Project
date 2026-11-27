@@ -1,0 +1,13 @@
+$kind: http-request
+url: "http://127.0.0.1:8000/api/email/verification-notification"
+method: "POST"
+headers:
+  "Accept": "application/json"
+  "Authorization": "Bearer {{activeToken}}"
+description: "Bearer otomatis dari login terakhir. Body kosong."
+scripts:
+  - type: "afterResponse"
+    code: |-
+      pm.test('Resend verification responds successfully', function () { pm.expect(pm.response.code).to.be.oneOf([200, 202]); });
+    language: "text/javascript"
+order: 3000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "http://127.0.0.1:8000/api/admin/creator-upgrade-requests?status=pending"
+method: "GET"
+headers:
+  "Accept": "application/json"
+  "Authorization": "Bearer {{activeToken}}"
+description: "Login sebagai admin terlebih dahulu. Request ini menampilkan permintaan upgrade creator yang pending dan menyimpan ID pertama ke creatorUpgradeRequestId."
+scripts:
+  - type: "afterResponse"
+    code: |-
+      pm.collectionVariables.unset('creatorUpgradeRequestId');
+      pm.test('Creator upgrade queue loads (200)', function () { pm.response.to.have.status(200); });
+      if (pm.response.code === 200) { const result = pm.response.json().data; const rows = (result && result.data) || []; if (rows.length) pm.collectionVariables.set('creatorUpgradeRequestId', String(rows[0].id)); }
+    language: "text/javascript"
+order: 61000

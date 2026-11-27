@@ -1,0 +1,2056 @@
+{
+  "info": {
+    "name": "CoFund - Day 1 sampai Day 7 (Auto Bearer)",
+    "description": "Collection Day 1-7 memakai URL langsung http://127.0.0.1:8000/api pada tiap request. Login sukses menyimpan Sanctum token ke activeToken; request terproteksi memakai Bearer otomatis. Isi kredensial role satu kali di environment variables. Verify email perlu signed link dari inbox. Scheduler/queue Day 5 tetap dijalankan lewat Artisan, bukan HTTP.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{activeToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "activeToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "registerName",
+      "value": "Pengguna Tes",
+      "type": "string"
+    },
+    {
+      "key": "registerEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "registerPassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "registerPasswordConfirmation",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "backerEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "backerPassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "creatorEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "creatorPassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminPassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "verificationUrl",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "resetEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "resetToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "newPassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "categoryId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "campaignId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "campaignTitle",
+      "value": "Campaign Tes",
+      "type": "string"
+    },
+    {
+      "key": "campaignSlug",
+      "value": "campaign-tes",
+      "type": "string"
+    },
+    {
+      "key": "campaignDescription",
+      "value": "Campaign untuk pengujian API CoFund.",
+      "type": "string"
+    },
+    {
+      "key": "targetAmount",
+      "value": "1000000",
+      "type": "string"
+    },
+    {
+      "key": "campaignDeadline",
+      "value": "2027-01-31",
+      "type": "string"
+    },
+    {
+      "key": "videoUrl",
+      "value": "https://www.youtube.com/watch?v=VIDEO_ID",
+      "type": "string"
+    },
+    {
+      "key": "photoUrl",
+      "value": "https://example.com/campaign-photo.jpg",
+      "type": "string"
+    },
+    {
+      "key": "tierId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tierName",
+      "value": "Early Bird",
+      "type": "string"
+    },
+    {
+      "key": "tierMinAmount",
+      "value": "50000",
+      "type": "string"
+    },
+    {
+      "key": "tierQuota",
+      "value": "10",
+      "type": "string"
+    },
+    {
+      "key": "tierReward",
+      "value": "Ucapan terima kasih digital.",
+      "type": "string"
+    },
+    {
+      "key": "backingId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "backingAmount",
+      "value": "50000",
+      "type": "string"
+    },
+    {
+      "key": "campaignUpdateId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "updateTitle",
+      "value": "Perkembangan terbaru",
+      "type": "string"
+    },
+    {
+      "key": "updateContent",
+      "value": "Terima kasih atas dukungan semua backer.",
+      "type": "string"
+    },
+    {
+      "key": "notificationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "transactionType",
+      "value": "payment",
+      "type": "string"
+    },
+    {
+      "key": "dateFrom",
+      "value": "2026-01-01",
+      "type": "string"
+    },
+    {
+      "key": "dateTo",
+      "value": "2027-12-31",
+      "type": "string"
+    },
+    {
+      "key": "rejectNote",
+      "value": "Mohon perbaiki detail kampanye sebelum disetujui.",
+      "type": "string"
+    },
+    {
+      "key": "creatorUpgradeRequestId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Day 1 - Auth & Email Verification",
+      "item": [
+        {
+          "name": "1. Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/register",
+            "description": "Set email yang kamu kuasai. Setelah register, cek Mailtrap untuk link verifikasi.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{registerName}}\",\n  \"email\": \"{{registerEmail}}\",\n  \"password\": \"{{registerPassword}}\",\n  \"password_confirmation\": \"{{registerPasswordConfirmation}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Register succeeds (201)', function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login - Backer (auto-save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "description": "Login tanpa Authorization. Jika status 200 dan role backer terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{backerEmail}}\",\n  \"password\": \"{{backerPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('activeToken');",
+                  "pm.test('Backer login succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+                  "  const hasRole = roles.includes('backer');",
+                  "  pm.test('Account has backer role', function () { pm.expect(hasRole).to.eql(true); });",
+                  "  if (body.token && hasRole) pm.collectionVariables.set('activeToken', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Resend Email Verification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/email/verification-notification",
+            "description": "Bearer otomatis dari login terakhir. Body kosong."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Resend verification responds successfully', function () { pm.expect(pm.response.code).to.be.oneOf([200, 202]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3B. Request Creator Upgrade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/creator/upgrade-request",
+            "description": "Bearer otomatis. Mencatat permintaan upgrade untuk ditinjau admin secara manual; belum tersedia endpoint persetujuan upgrade."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Creator upgrade request is recorded', function () { pm.expect(pm.response.code).to.be.oneOf([200, 202]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Verify Email (paste signed link URL)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{verificationUrl}}",
+            "description": "Endpoint perlu signed URL dari email. Paste URL utuh ke variable verificationUrl; tidak memakai bearer.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Verification link accepted', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/forgot-password",
+            "description": "Link reset dikirim ke email; request ini tidak memakai bearer.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{resetEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6. Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/reset-password",
+            "description": "Masukkan token reset dari email ke variable resetToken.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{resetToken}}\",\n  \"email\": \"{{resetEmail}}\",\n  \"password\": \"{{newPassword}}\",\n  \"password_confirmation\": \"{{newPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7. Logout (auto-clear token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/logout",
+            "description": "Token dari activeToken dikirim otomatis."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Logout succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.unset('activeToken');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Day 2 - Campaign CRUD & Review",
+      "item": [
+        {
+          "name": "1. Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/categories",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Login - Creator (auto-save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "description": "Login tanpa Authorization. Jika status 200 dan role creator terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{creatorEmail}}\",\n  \"password\": \"{{creatorPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('activeToken');",
+                  "pm.test('Creator login succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+                  "  const hasRole = roles.includes('creator');",
+                  "  pm.test('Account has creator role', function () { pm.expect(hasRole).to.eql(true); });",
+                  "  if (body.token && hasRole) pm.collectionVariables.set('activeToken', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Create Campaign Draft",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaigns",
+            "description": "Bearer otomatis. Isi deadline minimal H+7, target minimal Rp100.000, dan URL foto. Script menyimpan campaignId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category_id\": \"{{categoryId}}\",\n  \"title\": \"{{campaignTitle}}\",\n  \"slug\": \"{{campaignSlug}}\",\n  \"description\": \"{{campaignDescription}}\",\n  \"target_amount\": \"{{targetAmount}}\",\n  \"deadline\": \"{{campaignDeadline}}\",\n  \"video_url\": \"{{videoUrl}}\",\n  \"photos\": [\n    \"{{photoUrl}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Campaign draft created (201)', function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('campaignId', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Campaign Index",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaigns?category_id={{categoryId}}&sort=latest",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "4. Campaign Show",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}",
+            "description": "Pemilik dapat melihat draft dengan token otomatis."
+          }
+        },
+        {
+          "name": "5. Update Campaign Draft",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"{{campaignTitle}}\",\n  \"description\": \"{{campaignDescription}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7. Delete Campaign Draft (optional)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}",
+            "description": "Hanya pemilik dan status draft; hanya jalankan bila memang ingin menghapus draft."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Draft deletion responds successfully', function () { pm.expect(pm.response.code).to.be.oneOf([200, 204]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Day 3 - Tier, Backing & Campaign Update",
+      "item": [
+        {
+          "name": "Login - Creator (auto-save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "description": "Login tanpa Authorization. Jika status 200 dan role creator terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{creatorEmail}}\",\n  \"password\": \"{{creatorPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('activeToken');",
+                  "pm.test('Creator login succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+                  "  const hasRole = roles.includes('creator');",
+                  "  pm.test('Account has creator role', function () { pm.expect(hasRole).to.eql(true); });",
+                  "  if (body.token && hasRole) pm.collectionVariables.set('activeToken', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Create Tier",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}/tiers",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{tierName}}\",\n  \"min_amount\": \"{{tierMinAmount}}\",\n  \"quota\": \"{{tierQuota}}\",\n  \"reward_description\": \"{{tierReward}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Tier created (201)', function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('tierId', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. List Tiers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}/tiers",
+            "description": ""
+          }
+        },
+        {
+          "name": "3. Show Tier",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaign-tiers/{{tierId}}",
+            "description": ""
+          }
+        },
+        {
+          "name": "4. Update Tier (optional)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaign-tiers/{{tierId}}",
+            "description": "Creator pemilik; tier tidak boleh sudah dipakai backing.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{tierName}}\",\n  \"reward_description\": \"{{tierReward}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5. Delete Tier (optional)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaign-tiers/{{tierId}}",
+            "description": "Creator pemilik; tier tidak boleh sudah dipakai backing."
+          }
+        },
+        {
+          "name": "6. Submit Campaign for Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}/submit",
+            "description": "Kirim draft setelah minimal satu tier dan satu foto tersedia."
+          }
+        },
+        {
+          "name": "Login - Admin (auto-save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "description": "Login tanpa Authorization. Jika status 200 dan role admin terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('activeToken');",
+                  "pm.test('Admin login succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+                  "  const hasRole = roles.includes('admin');",
+                  "  pm.test('Account has admin role', function () { pm.expect(hasRole).to.eql(true); });",
+                  "  if (body.token && hasRole) pm.collectionVariables.set('activeToken', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7. Approve Campaign",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/admin/campaigns/{{campaignId}}/approve",
+            "description": "Untuk melanjutkan workflow backing, campaign harus di-approve admin sehingga status active."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Campaign approved (200)', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login - Backer (auto-save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "description": "Login tanpa Authorization. Jika status 200 dan role backer terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{backerEmail}}\",\n  \"password\": \"{{backerPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('activeToken');",
+                  "pm.test('Backer login succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+                  "  const hasRole = roles.includes('backer');",
+                  "  pm.test('Account has backer role', function () { pm.expect(hasRole).to.eql(true); });",
+                  "  if (body.token && hasRole) pm.collectionVariables.set('activeToken', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8A. Create Backing with Tier",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}/backings",
+            "description": "Campaign harus aktif. Nominal minimum Rp10.000 dan minimal nilai tier.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tier_id\": \"{{tierId}}\",\n  \"amount\": \"{{backingAmount}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Backing created (201)', function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('backingId', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8B. Create Backing without Tier (alternative)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}/backings",
+            "description": "Alternatif backing nominal bebas. Pilih A atau B; jangan jalankan keduanya tanpa sengaja.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": \"{{backingAmount}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Backing created (201)', function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('backingId', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "9. Confirm Mock Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/backings/{{backingId}}/confirm",
+            "description": "Bearer otomatis backer pemilik backing. Menjadikan backing completed dan menambah collected_amount."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mock payment succeeds (200)', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login - Creator (auto-save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "description": "Login tanpa Authorization. Jika status 200 dan role creator terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{creatorEmail}}\",\n  \"password\": \"{{creatorPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('activeToken');",
+                  "pm.test('Creator login succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+                  "  const hasRole = roles.includes('creator');",
+                  "  pm.test('Account has creator role', function () { pm.expect(hasRole).to.eql(true); });",
+                  "  if (body.token && hasRole) pm.collectionVariables.set('activeToken', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8. Post Campaign Update",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}/updates",
+            "description": "Creator pemilik; campaign harus active. Semua backer completed mendapat notifikasi in-app.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"{{updateTitle}}\",\n  \"content\": \"{{updateContent}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Campaign update posted (201)', function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('campaignUpdateId', String(pm.response.json().data.id));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Day 4 - Escrow, Balance & Transaction History",
+      "item": [
+        {
+          "name": "Login - Backer (auto-save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "description": "Login tanpa Authorization. Jika status 200 dan role backer terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{backerEmail}}\",\n  \"password\": \"{{backerPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('activeToken');",
+                  "pm.test('Backer login succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+                  "  const hasRole = roles.includes('backer');",
+                  "  pm.test('Account has backer role', function () { pm.expect(hasRole).to.eql(true); });",
+                  "  if (body.token && hasRole) pm.collectionVariables.set('activeToken', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Check Payment Transaction History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/balance?type=payment",
+            "description": "Lihat payment sukses yang sudah dicatat; jangan confirm backing dua kali."
+          }
+        },
+        {
+          "name": "2. Check Campaign Collected Amount",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}",
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "3. Check Backer Balance & Transaction History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/balance?type={{transactionType}}&from={{dateFrom}}&to={{dateTo}}",
+            "description": "Filter type/from/to dapat diubah lewat collection variables."
+          }
+        },
+        {
+          "name": "Login - Creator (auto-save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "description": "Login tanpa Authorization. Jika status 200 dan role creator terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{creatorEmail}}\",\n  \"password\": \"{{creatorPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('activeToken');",
+                  "pm.test('Creator login succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+                  "  const hasRole = roles.includes('creator');",
+                  "  pm.test('Account has creator role', function () { pm.expect(hasRole).to.eql(true); });",
+                  "  if (body.token && hasRole) pm.collectionVariables.set('activeToken', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Creator Balance & Disbursement History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/balance?type=disbursement",
+            "description": ""
+          }
+        },
+        {
+          "name": "5. Creator Platform Fee History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/balance?type=platform_fee",
+            "description": ""
+          }
+        },
+        {
+          "name": "Login - Backer (auto-save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "description": "Login tanpa Authorization. Jika status 200 dan role backer terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{backerEmail}}\",\n  \"password\": \"{{backerPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('activeToken');",
+                  "pm.test('Backer login succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+                  "  const hasRole = roles.includes('backer');",
+                  "  pm.test('Account has backer role', function () { pm.expect(hasRole).to.eql(true); });",
+                  "  if (body.token && hasRole) pm.collectionVariables.set('activeToken', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6. Backer Refund History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/balance?type=refund",
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Day 5 - Scheduled Jobs (catatan: bukan endpoint API)",
+      "description": "Lifecycle jalan lewat Artisan Scheduler dan Queue Worker, tidak tersedia sebagai request HTTP/Postman di backend. Jalankan php artisan campaign:check-expired, php artisan schedule:work, dan php artisan queue:work di terminal; verifikasi hasil melalui request balance/dashboard/campaign.",
+      "item": [
+        {
+          "name": "Login - Admin (auto-save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "description": "Login tanpa Authorization. Jika status 200 dan role admin terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('activeToken');",
+                  "pm.test('Admin login succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+                  "  const hasRole = roles.includes('admin');",
+                  "  pm.test('Account has admin role', function () { pm.expect(hasRole).to.eql(true); });",
+                  "  if (body.token && hasRole) pm.collectionVariables.set('activeToken', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify Campaign Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}",
+            "description": "Cek status menjadi success atau failed setelah campaign expired diproses.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Login - Backer (auto-save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "description": "Login tanpa Authorization. Jika status 200 dan role backer terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{backerEmail}}\",\n  \"password\": \"{{backerPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('activeToken');",
+                  "pm.test('Backer login succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+                  "  const hasRole = roles.includes('backer');",
+                  "  pm.test('Account has backer role', function () { pm.expect(hasRole).to.eql(true); });",
+                  "  if (body.token && hasRole) pm.collectionVariables.set('activeToken', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify Refund in Balance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/balance?type=refund",
+            "description": "Cek sesudah RefundBackersJob selesai dan queue worker berjalan."
+          }
+        },
+        {
+          "name": "Login - Creator (auto-save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "description": "Login tanpa Authorization. Jika status 200 dan role creator terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{creatorEmail}}\",\n  \"password\": \"{{creatorPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('activeToken');",
+                  "pm.test('Creator login succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+                  "  const hasRole = roles.includes('creator');",
+                  "  pm.test('Account has creator role', function () { pm.expect(hasRole).to.eql(true); });",
+                  "  if (body.token && hasRole) pm.collectionVariables.set('activeToken', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify Disbursement in Balance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/balance?type=disbursement",
+            "description": "Cek sesudah DisburseCampaignJob selesai dan queue worker berjalan."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Day 6 - Notifications, Dashboards & Balance",
+      "item": [
+        {
+          "name": "Login - Backer (auto-save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "description": "Login tanpa Authorization. Jika status 200 dan role backer terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{backerEmail}}\",\n  \"password\": \"{{backerPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('activeToken');",
+                  "pm.test('Backer login succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+                  "  const hasRole = roles.includes('backer');",
+                  "  pm.test('Account has backer role', function () { pm.expect(hasRole).to.eql(true); });",
+                  "  if (body.token && hasRole) pm.collectionVariables.set('activeToken', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Backer Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/backer/dashboard",
+            "description": ""
+          }
+        },
+        {
+          "name": "2. Backer Balance & History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/balance",
+            "description": ""
+          }
+        },
+        {
+          "name": "3. List My Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/notifications",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Notifications load (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) { const data = pm.response.json().data; const rows = Array.isArray(data) ? data : ((data && data.data) || []); if (rows.length) pm.collectionVariables.set('notificationId', String(rows[0].id)); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Mark Notification Read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/notifications/{{notificationId}}/read",
+            "description": "Hanya notifikasi milik akun aktif yang dapat ditandai dibaca."
+          }
+        },
+        {
+          "name": "Login - Creator (auto-save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "description": "Login tanpa Authorization. Jika status 200 dan role creator terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{creatorEmail}}\",\n  \"password\": \"{{creatorPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('activeToken');",
+                  "pm.test('Creator login succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+                  "  const hasRole = roles.includes('creator');",
+                  "  pm.test('Account has creator role', function () { pm.expect(hasRole).to.eql(true); });",
+                  "  if (body.token && hasRole) pm.collectionVariables.set('activeToken', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Creator Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/creator/dashboard",
+            "description": ""
+          }
+        },
+        {
+          "name": "6. Creator Balance & History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/balance",
+            "description": ""
+          }
+        },
+        {
+          "name": "7. Creator Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/notifications",
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Day 7 - Admin Review & Polish",
+      "item": [
+        {
+          "name": "Login - Admin (auto-save token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/login",
+            "description": "Login tanpa Authorization. Jika status 200 dan role admin terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('activeToken');",
+                  "pm.test('Admin login succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  const roles = [body.user && body.user.role, ...((body.user && body.user.roles) || [])];",
+                  "  const hasRole = roles.includes('admin');",
+                  "  pm.test('Account has admin role', function () { pm.expect(hasRole).to.eql(true); });",
+                  "  if (body.token && hasRole) pm.collectionVariables.set('activeToken', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Creator Upgrade - Review Queue",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/admin/creator-upgrade-requests?status=pending",
+            "description": "Admin Bearer required. Loads pending creator upgrade requests and saves the first request ID to creatorUpgradeRequestId."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.unset('creatorUpgradeRequestId');",
+                  "pm.test('Creator upgrade queue loads (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) { const result = pm.response.json().data; const rows = (result && result.data) || []; if (rows.length) pm.collectionVariables.set('creatorUpgradeRequestId', String(rows[0].id)); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Creator Upgrade - Approve Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/admin/creator-upgrade-requests/{{creatorUpgradeRequestId}}/approve",
+            "description": "Admin Bearer required. Run the review queue request first so creatorUpgradeRequestId is set."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Creator upgrade approved (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) { const data = pm.response.json().data; pm.test('User now has creator role', function () { pm.expect(data.user.role).to.eql('creator'); }); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1. Admin Review Queue",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaigns?status=review",
+            "description": "Dengan token admin, index campaign dapat menampilkan campaign review. Script menyimpan campaignId pertama."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Review queue loads (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) { const result = pm.response.json().data; const rows = Array.isArray(result) ? result : ((result && result.data) || []); if (rows.length) pm.collectionVariables.set('campaignId', String(rows[0].id)); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Inspect Review Campaign",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}",
+            "description": ""
+          }
+        },
+        {
+          "name": "3A. Approve Campaign (pilih salah satu)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/admin/campaigns/{{campaignId}}/approve",
+            "description": "Jalankan approve ATAU reject untuk satu campaign; jangan jalankan keduanya untuk campaign yang sama."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Approval succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) pm.test('Campaign is active', function () { pm.expect(pm.response.json().data.status).to.eql('active'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3B. Reject Campaign (pilih salah satu)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/admin/campaigns/{{campaignId}}/reject",
+            "description": "Jalankan reject ATAU approve untuk satu campaign; alasan rejection dibaca dari rejectNote.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"{{rejectNote}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Rejection succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "if (pm.response.code === 200) pm.test('Campaign returns to draft', function () { pm.expect(pm.response.json().data.status).to.eql('draft'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Admin Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8000/api/logout",
+            "description": "Bearer otomatis. Setelah logout token dihapus dari activeToken."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Logout succeeds (200)', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.unset('activeToken');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

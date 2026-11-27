@@ -1,0 +1,8 @@
+$kind: http-request
+url: "http://127.0.0.1:8000/api/balance?type=refund"
+method: "GET"
+headers:
+  "Accept": "application/json"
+  "Authorization": "Bearer {{activeToken}}"
+description: "Cek sesudah RefundBackersJob selesai dan queue worker berjalan."
+order: 43000

@@ -1,0 +1,8 @@
+$kind: http-request
+url: "http://127.0.0.1:8000/api/balance?type=payment"
+method: "GET"
+headers:
+  "Accept": "application/json"
+  "Authorization": "Bearer {{activeToken}}"
+description: "Lihat payment sukses yang sudah dicatat; jangan confirm backing dua kali."
+order: 32000
