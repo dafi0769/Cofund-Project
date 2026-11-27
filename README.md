@@ -44,10 +44,11 @@ Base URL API lokal: `http://127.0.0.1:8000/api`.
 
 ## Pengujian dengan Postman
 
-Impor collection `postman/CoFund-Day-1-7-Auto-Bearer.postman_collection.json` dan environment `postman/CoFund-Day-1-7-Local.postman_environment.json`. Isi akun uji melalui variabel environment Postman sebelum menjalankan request. Email pengujian masuk ke Mailtrap Sandbox, bukan inbox Gmail.
+Impor collection ``.postman/CoFund-Day-1-7-Auto-Bearer.postman_collection.json`` dan environment ``.postman/CoFund-Day-1-7-Local.postman_environment.json``. Isi akun uji melalui variabel environment Postman sebelum menjalankan request. Email pengujian masuk ke Mailtrap Sandbox, bukan inbox Gmail.
 
 ## Catatan konfigurasi
 
 - `.env.example` adalah template; konfigurasi lokal dan rahasia disimpan di `.env` yang diabaikan Git.
 - `vendor`, database SQLite lokal, cache, dan log tidak perlu di-commit. Dependency dapat dipasang ulang dengan `composer install`.
 - Seeder bawaan saat ini tidak menyiapkan akun admin atau data kategori. Siapkan data tersebut secara khusus untuk setiap database uji.
+
