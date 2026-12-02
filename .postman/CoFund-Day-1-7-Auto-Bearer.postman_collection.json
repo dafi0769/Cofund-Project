@@ -1,8 +1,9 @@
 {
   "info": {
-    "name": "CoFund - Day 1 sampai Day 7 (Auto Bearer)",
-    "description": "Collection Day 1-7 memakai URL langsung http://127.0.0.1:8000/api pada tiap request. Login sukses menyimpan Sanctum token ke activeToken; request terproteksi memakai Bearer otomatis. Isi kredensial role satu kali di environment variables. Verify email perlu signed link dari inbox. Scheduler/queue Day 5 tetap dijalankan lewat Artisan, bukan HTTP.",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "name": "CoFund - Day 1-7 API v1",
+    "description": "Collection CoFund API versi /api/v1 untuk Day 1-7. Login menyimpan token Sanctum pada variable activeToken. Gunakan environment CoFund Local - Day 1-7 API v1.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "5dd91f22-3031-4497-a4e2-17758580fe91"
   },
   "auth": {
     "type": "bearer",
@@ -17,7 +18,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://127.0.0.1:8000/api",
+      "value": "http://127.0.0.1:8000/api/v1",
       "type": "string"
     },
     {
@@ -239,7 +240,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/register",
+            "url": "http://127.0.0.1:8000/api/v1/register",
             "description": "Set email yang kamu kuasai. Setelah register, cek Mailtrap untuk link verifikasi.",
             "auth": {
               "type": "noauth"
@@ -264,7 +265,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "48f1e1c7-0cff-498a-9a8a-3684e0ab6908"
         },
         {
           "name": "Login - Backer (auto-save token)",
@@ -280,7 +282,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/login",
+            "url": "http://127.0.0.1:8000/api/v1/login",
             "description": "Login tanpa Authorization. Jika status 200 dan role backer terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
             "auth": {
               "type": "noauth"
@@ -313,7 +315,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "29fd939b-03d0-4d82-94b0-c525948898b0"
         },
         {
           "name": "3. Resend Email Verification",
@@ -325,7 +328,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/email/verification-notification",
+            "url": "http://127.0.0.1:8000/api/v1/email/verification-notification",
             "description": "Bearer otomatis dari login terakhir. Body kosong."
           },
           "event": [
@@ -338,7 +341,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "4aabe5a4-9c34-4b89-a74e-1d9a12cb052e"
         },
         {
           "name": "3B. Request Creator Upgrade",
@@ -350,7 +354,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/creator/upgrade-request",
+            "url": "http://127.0.0.1:8000/api/v1/creator/upgrade-request",
             "description": "Bearer otomatis. Mencatat permintaan upgrade untuk ditinjau admin secara manual; belum tersedia endpoint persetujuan upgrade."
           },
           "event": [
@@ -363,7 +367,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "01278d33-cfbf-4aee-9004-feb2a55defed"
         },
         {
           "name": "4. Verify Email (paste signed link URL)",
@@ -391,7 +396,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "ac2fa02f-5418-4e59-8ff8-b8e3d748ff29"
         },
         {
           "name": "5. Forgot Password",
@@ -407,7 +413,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/forgot-password",
+            "url": "http://127.0.0.1:8000/api/v1/forgot-password",
             "description": "Link reset dikirim ke email; request ini tidak memakai bearer.",
             "auth": {
               "type": "noauth"
@@ -421,7 +427,8 @@
                 }
               }
             }
-          }
+          },
+          "id": "dba5f29a-541c-422c-89e3-14a8fe0d7112"
         },
         {
           "name": "6. Reset Password",
@@ -437,7 +444,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/reset-password",
+            "url": "http://127.0.0.1:8000/api/v1/reset-password",
             "description": "Masukkan token reset dari email ke variable resetToken.",
             "auth": {
               "type": "noauth"
@@ -451,7 +458,8 @@
                 }
               }
             }
-          }
+          },
+          "id": "9cfc58cc-4ef3-45c0-8e30-8f7adcd8bf52"
         },
         {
           "name": "7. Logout (auto-clear token)",
@@ -463,7 +471,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/logout",
+            "url": "http://127.0.0.1:8000/api/v1/logout",
             "description": "Token dari activeToken dikirim otomatis."
           },
           "event": [
@@ -477,9 +485,11 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "391e10b9-5d75-436c-bfd0-a5e980cc40af"
         }
-      ]
+      ],
+      "id": "61c4b9ec-77bc-4371-9231-db200f1f81a9"
     },
     {
       "name": "Day 2 - Campaign CRUD & Review",
@@ -494,12 +504,13 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/categories",
+            "url": "http://127.0.0.1:8000/api/v1/categories",
             "description": "",
             "auth": {
               "type": "noauth"
             }
-          }
+          },
+          "id": "9ed0bcd8-8adc-4e19-bbe5-62617ae5ef2b"
         },
         {
           "name": "Login - Creator (auto-save token)",
@@ -515,7 +526,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/login",
+            "url": "http://127.0.0.1:8000/api/v1/login",
             "description": "Login tanpa Authorization. Jika status 200 dan role creator terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
             "auth": {
               "type": "noauth"
@@ -548,7 +559,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "0dea8f42-e3f4-409b-a1e4-9e6d3e662544"
         },
         {
           "name": "2. Create Campaign Draft",
@@ -564,7 +576,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaigns",
+            "url": "http://127.0.0.1:8000/api/v1/campaigns",
             "description": "Bearer otomatis. Isi deadline minimal H+7, target minimal Rp100.000, dan URL foto. Script menyimpan campaignId.",
             "body": {
               "mode": "raw",
@@ -587,7 +599,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "bbce9182-ccc0-49a9-b39e-7eadc479dc99"
         },
         {
           "name": "3. Campaign Index",
@@ -599,12 +612,13 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaigns?category_id={{categoryId}}&sort=latest",
+            "url": "http://127.0.0.1:8000/api/v1/campaigns?category_id={{categoryId}}&sort=latest",
             "description": "",
             "auth": {
               "type": "noauth"
             }
-          }
+          },
+          "id": "1210e227-4064-40dd-9613-449dc11a31a1"
         },
         {
           "name": "4. Campaign Show",
@@ -616,9 +630,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}",
+            "url": "http://127.0.0.1:8000/api/v1/campaigns/{{campaignId}}",
             "description": "Pemilik dapat melihat draft dengan token otomatis."
-          }
+          },
+          "id": "a61b34e1-6733-4db2-91a4-9524a89641be"
         },
         {
           "name": "5. Update Campaign Draft",
@@ -634,7 +649,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}",
+            "url": "http://127.0.0.1:8000/api/v1/campaigns/{{campaignId}}",
             "description": "",
             "body": {
               "mode": "raw",
@@ -645,7 +660,8 @@
                 }
               }
             }
-          }
+          },
+          "id": "1f974776-68bb-4d86-95ad-641da38cf4eb"
         },
         {
           "name": "7. Delete Campaign Draft (optional)",
@@ -657,7 +673,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}",
+            "url": "http://127.0.0.1:8000/api/v1/campaigns/{{campaignId}}",
             "description": "Hanya pemilik dan status draft; hanya jalankan bila memang ingin menghapus draft."
           },
           "event": [
@@ -670,9 +686,11 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "2d5d719f-e130-437b-b83c-85a483e7f8c1"
         }
-      ]
+      ],
+      "id": "83b64fef-3161-4f17-b2da-b531b4db5eed"
     },
     {
       "name": "Day 3 - Tier, Backing & Campaign Update",
@@ -691,7 +709,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/login",
+            "url": "http://127.0.0.1:8000/api/v1/login",
             "description": "Login tanpa Authorization. Jika status 200 dan role creator terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
             "auth": {
               "type": "noauth"
@@ -724,7 +742,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "44f30760-a71c-45ee-b202-6a95954bf506"
         },
         {
           "name": "1. Create Tier",
@@ -740,7 +759,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}/tiers",
+            "url": "http://127.0.0.1:8000/api/v1/campaigns/{{campaignId}}/tiers",
             "description": "",
             "body": {
               "mode": "raw",
@@ -763,7 +782,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "8d8bd8d3-050a-4af8-8e7a-42691761dd67"
         },
         {
           "name": "2. List Tiers",
@@ -775,9 +795,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}/tiers",
+            "url": "http://127.0.0.1:8000/api/v1/campaigns/{{campaignId}}/tiers",
             "description": ""
-          }
+          },
+          "id": "e588718c-c65f-4f9e-be56-c1d419481fa6"
         },
         {
           "name": "3. Show Tier",
@@ -789,9 +810,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaign-tiers/{{tierId}}",
+            "url": "http://127.0.0.1:8000/api/v1/campaign-tiers/{{tierId}}",
             "description": ""
-          }
+          },
+          "id": "00f38cca-80f5-417c-85d6-2eb7c0ef8572"
         },
         {
           "name": "4. Update Tier (optional)",
@@ -807,7 +829,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaign-tiers/{{tierId}}",
+            "url": "http://127.0.0.1:8000/api/v1/campaign-tiers/{{tierId}}",
             "description": "Creator pemilik; tier tidak boleh sudah dipakai backing.",
             "body": {
               "mode": "raw",
@@ -818,7 +840,8 @@
                 }
               }
             }
-          }
+          },
+          "id": "f187a592-000e-495b-be52-543227090088"
         },
         {
           "name": "5. Delete Tier (optional)",
@@ -830,9 +853,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaign-tiers/{{tierId}}",
+            "url": "http://127.0.0.1:8000/api/v1/campaign-tiers/{{tierId}}",
             "description": "Creator pemilik; tier tidak boleh sudah dipakai backing."
-          }
+          },
+          "id": "c392d016-d876-4a04-a7ef-23d71b29efbe"
         },
         {
           "name": "6. Submit Campaign for Review",
@@ -844,9 +868,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}/submit",
+            "url": "http://127.0.0.1:8000/api/v1/campaigns/{{campaignId}}/submit",
             "description": "Kirim draft setelah minimal satu tier dan satu foto tersedia."
-          }
+          },
+          "id": "3de930c6-4080-4323-b455-d3eb41795ad8"
         },
         {
           "name": "Login - Admin (auto-save token)",
@@ -862,7 +887,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/login",
+            "url": "http://127.0.0.1:8000/api/v1/login",
             "description": "Login tanpa Authorization. Jika status 200 dan role admin terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
             "auth": {
               "type": "noauth"
@@ -895,7 +920,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "8d1a0450-be3f-4f47-89bf-0983db678926"
         },
         {
           "name": "7. Approve Campaign",
@@ -907,7 +933,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/admin/campaigns/{{campaignId}}/approve",
+            "url": "http://127.0.0.1:8000/api/v1/admin/campaigns/{{campaignId}}/approve",
             "description": "Untuk melanjutkan workflow backing, campaign harus di-approve admin sehingga status active."
           },
           "event": [
@@ -920,7 +946,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "08813b8f-0eee-4544-8cd2-510472d5ff7a"
         },
         {
           "name": "Login - Backer (auto-save token)",
@@ -936,7 +963,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/login",
+            "url": "http://127.0.0.1:8000/api/v1/login",
             "description": "Login tanpa Authorization. Jika status 200 dan role backer terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
             "auth": {
               "type": "noauth"
@@ -969,7 +996,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "04765bd1-a608-49a2-bf77-613eeaee3b72"
         },
         {
           "name": "8A. Create Backing with Tier",
@@ -985,7 +1013,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}/backings",
+            "url": "http://127.0.0.1:8000/api/v1/campaigns/{{campaignId}}/backings",
             "description": "Campaign harus aktif. Nominal minimum Rp10.000 dan minimal nilai tier.",
             "body": {
               "mode": "raw",
@@ -1008,7 +1036,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "c39e1eaa-536d-4ee5-87ef-b8dd8a609c8a"
         },
         {
           "name": "8B. Create Backing without Tier (alternative)",
@@ -1024,7 +1053,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}/backings",
+            "url": "http://127.0.0.1:8000/api/v1/campaigns/{{campaignId}}/backings",
             "description": "Alternatif backing nominal bebas. Pilih A atau B; jangan jalankan keduanya tanpa sengaja.",
             "body": {
               "mode": "raw",
@@ -1047,7 +1076,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "44ff975b-a38a-4e91-8319-4767cb5282b1"
         },
         {
           "name": "9. Confirm Mock Payment",
@@ -1059,7 +1089,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/backings/{{backingId}}/confirm",
+            "url": "http://127.0.0.1:8000/api/v1/backings/{{backingId}}/confirm",
             "description": "Bearer otomatis backer pemilik backing. Menjadikan backing completed dan menambah collected_amount."
           },
           "event": [
@@ -1072,7 +1102,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "8235bda8-0a69-42eb-89b9-8869bcf5bb4a"
         },
         {
           "name": "Login - Creator (auto-save token)",
@@ -1088,7 +1119,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/login",
+            "url": "http://127.0.0.1:8000/api/v1/login",
             "description": "Login tanpa Authorization. Jika status 200 dan role creator terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
             "auth": {
               "type": "noauth"
@@ -1121,7 +1152,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "b85cf2c5-21e7-488e-9d24-a650bfb9206a"
         },
         {
           "name": "8. Post Campaign Update",
@@ -1137,7 +1169,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}/updates",
+            "url": "http://127.0.0.1:8000/api/v1/campaigns/{{campaignId}}/updates",
             "description": "Creator pemilik; campaign harus active. Semua backer completed mendapat notifikasi in-app.",
             "body": {
               "mode": "raw",
@@ -1160,9 +1192,11 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "29a59938-0f3e-4005-9cfd-6c785473044c"
         }
-      ]
+      ],
+      "id": "416682e1-bf0e-448d-8fb4-b5b9d566fd0a"
     },
     {
       "name": "Day 4 - Escrow, Balance & Transaction History",
@@ -1181,7 +1215,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/login",
+            "url": "http://127.0.0.1:8000/api/v1/login",
             "description": "Login tanpa Authorization. Jika status 200 dan role backer terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
             "auth": {
               "type": "noauth"
@@ -1214,7 +1248,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "80133816-9f6d-4240-ad4d-b588d24589a6"
         },
         {
           "name": "1. Check Payment Transaction History",
@@ -1226,9 +1261,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/balance?type=payment",
+            "url": "http://127.0.0.1:8000/api/v1/balance?type=payment",
             "description": "Lihat payment sukses yang sudah dicatat; jangan confirm backing dua kali."
-          }
+          },
+          "id": "6aea0872-2c17-474d-ae8e-0b1978c72bb3"
         },
         {
           "name": "2. Check Campaign Collected Amount",
@@ -1240,12 +1276,13 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}",
+            "url": "http://127.0.0.1:8000/api/v1/campaigns/{{campaignId}}",
             "description": "",
             "auth": {
               "type": "noauth"
             }
-          }
+          },
+          "id": "13629525-e75e-445d-8764-b0fee735b916"
         },
         {
           "name": "3. Check Backer Balance & Transaction History",
@@ -1257,9 +1294,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/balance?type={{transactionType}}&from={{dateFrom}}&to={{dateTo}}",
+            "url": "http://127.0.0.1:8000/api/v1/balance?type={{transactionType}}&from={{dateFrom}}&to={{dateTo}}",
             "description": "Filter type/from/to dapat diubah lewat collection variables."
-          }
+          },
+          "id": "c3bec303-96b3-48fc-b050-1c16256c3be3"
         },
         {
           "name": "Login - Creator (auto-save token)",
@@ -1275,7 +1313,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/login",
+            "url": "http://127.0.0.1:8000/api/v1/login",
             "description": "Login tanpa Authorization. Jika status 200 dan role creator terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
             "auth": {
               "type": "noauth"
@@ -1308,7 +1346,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "0aad5e67-fb03-4d53-a82d-e9b9d9b06e2d"
         },
         {
           "name": "4. Creator Balance & Disbursement History",
@@ -1320,9 +1359,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/balance?type=disbursement",
+            "url": "http://127.0.0.1:8000/api/v1/balance?type=disbursement",
             "description": ""
-          }
+          },
+          "id": "32fc2123-2919-4a7e-93e2-5646afd747d6"
         },
         {
           "name": "5. Creator Platform Fee History",
@@ -1334,9 +1374,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/balance?type=platform_fee",
+            "url": "http://127.0.0.1:8000/api/v1/balance?type=platform_fee",
             "description": ""
-          }
+          },
+          "id": "147e85fc-bf89-428d-afe9-ffdd62f5a2a7"
         },
         {
           "name": "Login - Backer (auto-save token)",
@@ -1352,7 +1393,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/login",
+            "url": "http://127.0.0.1:8000/api/v1/login",
             "description": "Login tanpa Authorization. Jika status 200 dan role backer terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
             "auth": {
               "type": "noauth"
@@ -1385,7 +1426,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "e8af8bb7-ca74-4102-9aa6-639fc6249466"
         },
         {
           "name": "6. Backer Refund History",
@@ -1397,11 +1439,13 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/balance?type=refund",
+            "url": "http://127.0.0.1:8000/api/v1/balance?type=refund",
             "description": ""
-          }
+          },
+          "id": "b914a181-a26c-4345-8539-38b78f7ed974"
         }
-      ]
+      ],
+      "id": "6d1a4694-74d3-4d74-b433-8d8ae91231c4"
     },
     {
       "name": "Day 5 - Scheduled Jobs (catatan: bukan endpoint API)",
@@ -1421,7 +1465,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/login",
+            "url": "http://127.0.0.1:8000/api/v1/login",
             "description": "Login tanpa Authorization. Jika status 200 dan role admin terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
             "auth": {
               "type": "noauth"
@@ -1454,7 +1498,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "30b083bc-a3db-4a05-a9ca-4d2454b7e1f9"
         },
         {
           "name": "Verify Campaign Status",
@@ -1466,12 +1511,13 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}",
+            "url": "http://127.0.0.1:8000/api/v1/campaigns/{{campaignId}}",
             "description": "Cek status menjadi success atau failed setelah campaign expired diproses.",
             "auth": {
               "type": "noauth"
             }
-          }
+          },
+          "id": "f42721e8-5db1-41e5-9a87-537f01b9c8c7"
         },
         {
           "name": "Login - Backer (auto-save token)",
@@ -1487,7 +1533,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/login",
+            "url": "http://127.0.0.1:8000/api/v1/login",
             "description": "Login tanpa Authorization. Jika status 200 dan role backer terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
             "auth": {
               "type": "noauth"
@@ -1520,7 +1566,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "d0f3b4b1-14c7-44b5-adfb-50fcd0e1609a"
         },
         {
           "name": "Verify Refund in Balance",
@@ -1532,9 +1579,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/balance?type=refund",
+            "url": "http://127.0.0.1:8000/api/v1/balance?type=refund",
             "description": "Cek sesudah RefundBackersJob selesai dan queue worker berjalan."
-          }
+          },
+          "id": "a783f098-ef94-40e7-b032-7b25b1e5038f"
         },
         {
           "name": "Login - Creator (auto-save token)",
@@ -1550,7 +1598,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/login",
+            "url": "http://127.0.0.1:8000/api/v1/login",
             "description": "Login tanpa Authorization. Jika status 200 dan role creator terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
             "auth": {
               "type": "noauth"
@@ -1583,7 +1631,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "cb8a7c08-d206-400f-9745-015a3d701840"
         },
         {
           "name": "Verify Disbursement in Balance",
@@ -1595,11 +1644,13 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/balance?type=disbursement",
+            "url": "http://127.0.0.1:8000/api/v1/balance?type=disbursement",
             "description": "Cek sesudah DisburseCampaignJob selesai dan queue worker berjalan."
-          }
+          },
+          "id": "29886d9b-ad30-4cdb-b831-cf80a0cc5335"
         }
-      ]
+      ],
+      "id": "458f8253-4f29-4cbd-ac05-423e309705e9"
     },
     {
       "name": "Day 6 - Notifications, Dashboards & Balance",
@@ -1618,7 +1669,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/login",
+            "url": "http://127.0.0.1:8000/api/v1/login",
             "description": "Login tanpa Authorization. Jika status 200 dan role backer terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
             "auth": {
               "type": "noauth"
@@ -1651,7 +1702,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "8e9ecc19-7587-4d39-bf9d-19c836e63b4d"
         },
         {
           "name": "1. Backer Dashboard",
@@ -1663,9 +1715,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/backer/dashboard",
+            "url": "http://127.0.0.1:8000/api/v1/backer/dashboard",
             "description": ""
-          }
+          },
+          "id": "9f37feb9-87f9-41bb-ac82-b92229e87d7b"
         },
         {
           "name": "2. Backer Balance & History",
@@ -1677,9 +1730,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/balance",
+            "url": "http://127.0.0.1:8000/api/v1/balance",
             "description": ""
-          }
+          },
+          "id": "8731f5bc-fbe8-4063-b751-85a053a91c9a"
         },
         {
           "name": "3. List My Notifications",
@@ -1691,7 +1745,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/notifications",
+            "url": "http://127.0.0.1:8000/api/v1/notifications",
             "description": ""
           },
           "event": [
@@ -1705,7 +1759,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "76e79d5f-aad8-4ac5-b5f0-6f3f4d0785c1"
         },
         {
           "name": "4. Mark Notification Read",
@@ -1717,9 +1772,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/notifications/{{notificationId}}/read",
+            "url": "http://127.0.0.1:8000/api/v1/notifications/{{notificationId}}/read",
             "description": "Hanya notifikasi milik akun aktif yang dapat ditandai dibaca."
-          }
+          },
+          "id": "3a4b6980-bbd1-4612-99d3-47593597ec73"
         },
         {
           "name": "Login - Creator (auto-save token)",
@@ -1735,7 +1791,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/login",
+            "url": "http://127.0.0.1:8000/api/v1/login",
             "description": "Login tanpa Authorization. Jika status 200 dan role creator terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
             "auth": {
               "type": "noauth"
@@ -1768,7 +1824,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "aacebd84-a47c-46e2-88db-95df195ad9c0"
         },
         {
           "name": "5. Creator Dashboard",
@@ -1780,9 +1837,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/creator/dashboard",
+            "url": "http://127.0.0.1:8000/api/v1/creator/dashboard",
             "description": ""
-          }
+          },
+          "id": "eb50eafa-0c9d-4c2e-be0d-3c53da946bad"
         },
         {
           "name": "6. Creator Balance & History",
@@ -1794,9 +1852,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/balance",
+            "url": "http://127.0.0.1:8000/api/v1/balance",
             "description": ""
-          }
+          },
+          "id": "4a8eb038-932e-47ea-92e8-7f1ddfe0a9dc"
         },
         {
           "name": "7. Creator Notifications",
@@ -1808,11 +1867,13 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/notifications",
+            "url": "http://127.0.0.1:8000/api/v1/notifications",
             "description": ""
-          }
+          },
+          "id": "306b7f4e-879e-46bc-b00c-9b315b44c3ce"
         }
-      ]
+      ],
+      "id": "ef524d4f-79ba-430a-a9d3-2cbcf19cc072"
     },
     {
       "name": "Day 7 - Admin Review & Polish",
@@ -1831,7 +1892,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/login",
+            "url": "http://127.0.0.1:8000/api/v1/login",
             "description": "Login tanpa Authorization. Jika status 200 dan role admin terdeteksi, script menyimpan token ke activeToken; semua request berikutnya otomatis memakai Bearer {activeToken}.",
             "auth": {
               "type": "noauth"
@@ -1864,7 +1925,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "be869814-cdbb-4d5e-9a7f-57d5e3c247b3"
         },
         {
           "name": "Creator Upgrade - Review Queue",
@@ -1876,7 +1938,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/admin/creator-upgrade-requests?status=pending",
+            "url": "http://127.0.0.1:8000/api/v1/admin/creator-upgrade-requests?status=pending",
             "description": "Admin Bearer required. Loads pending creator upgrade requests and saves the first request ID to creatorUpgradeRequestId."
           },
           "event": [
@@ -1891,7 +1953,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "a3d9e415-9871-4ded-b829-9fade842094b"
         },
         {
           "name": "Creator Upgrade - Approve Request",
@@ -1903,7 +1966,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/admin/creator-upgrade-requests/{{creatorUpgradeRequestId}}/approve",
+            "url": "http://127.0.0.1:8000/api/v1/admin/creator-upgrade-requests/{{creatorUpgradeRequestId}}/approve",
             "description": "Admin Bearer required. Run the review queue request first so creatorUpgradeRequestId is set."
           },
           "event": [
@@ -1917,7 +1980,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "3854b04d-e455-4926-9aec-bbeb39ac9a51"
         },
         {
           "name": "1. Admin Review Queue",
@@ -1929,7 +1993,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaigns?status=review",
+            "url": "http://127.0.0.1:8000/api/v1/campaigns?status=review",
             "description": "Dengan token admin, index campaign dapat menampilkan campaign review. Script menyimpan campaignId pertama."
           },
           "event": [
@@ -1943,7 +2007,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "05725275-6b5b-4a9b-a3af-516760edadd1"
         },
         {
           "name": "2. Inspect Review Campaign",
@@ -1955,9 +2020,10 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/campaigns/{{campaignId}}",
+            "url": "http://127.0.0.1:8000/api/v1/campaigns/{{campaignId}}",
             "description": ""
-          }
+          },
+          "id": "0f79984e-bb6e-4e55-a925-a78dac009768"
         },
         {
           "name": "3A. Approve Campaign (pilih salah satu)",
@@ -1969,7 +2035,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/admin/campaigns/{{campaignId}}/approve",
+            "url": "http://127.0.0.1:8000/api/v1/admin/campaigns/{{campaignId}}/approve",
             "description": "Jalankan approve ATAU reject untuk satu campaign; jangan jalankan keduanya untuk campaign yang sama."
           },
           "event": [
@@ -1983,7 +2049,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "d07c4cac-0f97-4a77-b6aa-09274f891580"
         },
         {
           "name": "3B. Reject Campaign (pilih salah satu)",
@@ -1999,7 +2066,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/admin/campaigns/{{campaignId}}/reject",
+            "url": "http://127.0.0.1:8000/api/v1/admin/campaigns/{{campaignId}}/reject",
             "description": "Jalankan reject ATAU approve untuk satu campaign; alasan rejection dibaca dari rejectNote.",
             "body": {
               "mode": "raw",
@@ -2022,7 +2089,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "839c2e1a-a9c3-4da7-8878-0540d72559e2"
         },
         {
           "name": "4. Admin Logout",
@@ -2034,7 +2102,7 @@
                 "value": "application/json"
               }
             ],
-            "url": "http://127.0.0.1:8000/api/logout",
+            "url": "http://127.0.0.1:8000/api/v1/logout",
             "description": "Bearer otomatis. Setelah logout token dihapus dari activeToken."
           },
           "event": [
@@ -2048,9 +2116,11 @@
                 ]
               }
             }
-          ]
+          ],
+          "id": "167ec0e1-9158-4f56-9f70-2e852375cd58"
         }
-      ]
+      ],
+      "id": "32c73be9-7690-4cae-b1c9-49b411db7455"
     }
   ]
 }

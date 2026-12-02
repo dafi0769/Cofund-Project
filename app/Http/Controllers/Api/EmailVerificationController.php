@@ -28,6 +28,7 @@ class EmailVerificationController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Email sudah diverifikasi sebelumnya.',
+                'data' => null,
             ]);
         }
 
@@ -36,6 +37,7 @@ class EmailVerificationController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Email berhasil diverifikasi.',
+            'data' => null,
         ]);
     }
 
@@ -48,6 +50,7 @@ class EmailVerificationController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Email kamu sudah terverifikasi.',
+                'data' => null,
             ]);
         }
 
@@ -56,6 +59,7 @@ class EmailVerificationController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Link verifikasi berhasil dikirim ulang.',
+            'data' => null,
         ]);
     }
 }

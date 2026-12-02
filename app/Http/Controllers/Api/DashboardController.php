@@ -67,6 +67,7 @@ class DashboardController extends Controller
 
         return response()->json([
             'success' => true,
+            'message' => 'Dashboard creator berhasil diambil.',
             'data' => [
                 'campaign_count' => $campaigns->count(),
                 'active_campaign_count' => $campaigns
@@ -106,6 +107,7 @@ class DashboardController extends Controller
 
         return response()->json([
             'success' => true,
+            'message' => 'Dashboard backer berhasil diambil.',
             'data' => [
                 'completed_backing_count' => (clone $backings)
                     ->where('status', 'completed')

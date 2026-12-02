@@ -27,6 +27,7 @@ class BalanceController extends Controller
 
         return response()->json([
             'success' => true,
+            'message' => 'Saldo dan riwayat transaksi berhasil diambil.',
             'balance' => $request->user()->fresh()->balance,
             'data' => $transactions,
         ]);

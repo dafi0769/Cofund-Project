@@ -15,6 +15,8 @@ use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\AdminController;
 use App\Models\Category;
 
+Route::prefix('v1')->group(function () {
+
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/forgot-password', [PasswordResetController::class, 'email']);
@@ -40,6 +42,7 @@ Route::middleware(['auth:sanctum', 'verified', 'role:backer'])->get(
 Route::get('/categories', function () {
     return response()->json([
         'success' => true,
+        'message' => 'Daftar kategori berhasil diambil.',
         'data' => Category::query()->orderBy('name')->get(['id', 'name', 'slug']),
     ]);
 });
@@ -95,4 +98,6 @@ Route::middleware('auth:sanctum')->group(function () {
         EmailVerificationController::class,
         'resend'
     ])->middleware('throttle:6,1');
+});
+
 });

@@ -21,7 +21,7 @@ class PasswordResetController extends Controller
             throw ValidationException::withMessages(['email' => [__($status)]]);
         }
 
-        return response()->json(['success' => true, 'message' => __($status)]);
+        return response()->json(['success' => true, 'message' => __($status), 'data' => null]);
     }
 
     public function reset(Request $request)
@@ -44,6 +44,6 @@ class PasswordResetController extends Controller
             throw ValidationException::withMessages(['email' => [__($status)]]);
         }
 
-        return response()->json(['success' => true, 'message' => __($status)]);
+        return response()->json(['success' => true, 'message' => __($status), 'data' => null]);
     }
 }

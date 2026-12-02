@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Backing;
 use App\Models\Campaign;
+use App\Models\CampaignTier;
 use App\Models\Transaction;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -126,6 +127,12 @@ class EscrowService
                 $amountMinor = $this->toMinorUnits((string) $backing->amount);
                 $backing->user()->lockForUpdate()->firstOrFail()->increment('balance', $this->fromMinorUnits($amountMinor));
                 $backing->update(['status' => 'refunded']);
+                if ($backing->tier_id) {
+                    $tier = CampaignTier::query()->whereKey($backing->tier_id)->lockForUpdate()->first();
+                    if ($tier && $tier->quota > 0) {
+                        $tier->increment('remaining_quota');
+                    }
+                }
                 Transaction::create([
                     'user_id' => $backing->user_id,
                     'backing_id' => $backing->id,

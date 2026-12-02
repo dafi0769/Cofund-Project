@@ -40,11 +40,11 @@ Untuk menjalankan scheduler lokal:
 php artisan schedule:work
 ```
 
-Base URL API lokal: `http://127.0.0.1:8000/api`.
+Base URL API lokal: `http://127.0.0.1:8000/api/v1`.
 
 ## Pengujian dengan Postman
 
-Impor collection ``.postman/CoFund-Day-1-7-Auto-Bearer.postman_collection.json`` dan environment ``.postman/CoFund-Day-1-7-Local.postman_environment.json``. Isi akun uji melalui variabel environment Postman sebelum menjalankan request. Email pengujian masuk ke Mailtrap Sandbox, bukan inbox Gmail.
+Impor collection `.postman/CoFund-Day-1-7-Auto-Bearer.postman_collection.json` dan environment `.postman/CoFund-Day-1-7-Local.postman_environment.json` secara terpisah. Pilih environment CoFund Local - Day 1-7 API v1. Isi akun uji melalui variabel environment Postman sebelum menjalankan request. Email pengujian masuk ke Mailtrap Sandbox, bukan inbox Gmail.
 
 ## Catatan konfigurasi
 

@@ -1,4 +1,4 @@
-@baseUrl = http://127.0.0.1:8000/api
+@baseUrl = http://127.0.0.1:8000/api/v1/v1
 @email = dafi11026@gmail.com
 @password = Password123!
 @categoryId = 1

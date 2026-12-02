@@ -33,6 +33,7 @@ class AuthController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Registrasi berhasil. Silakan verifikasi email kamu.',
+            'data' => ['user' => $user],
             'user' => $user,
         ], 201);
     }
@@ -68,6 +69,11 @@ class AuthController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Login berhasil.',
+            'data' => [
+                'token' => $token,
+                'token_type' => 'Bearer',
+                'user' => $userData,
+            ],
             'token' => $token,
             'token_type' => 'Bearer',
             'user' => $userData,
@@ -86,6 +92,7 @@ class AuthController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Logout berhasil.',
+            'data' => null,
         ]);
     }
 
@@ -110,6 +117,7 @@ class AuthController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Permintaan upgrade creator tercatat dan menunggu peninjauan admin.',
+            'data' => null,
         ], 202);
     }
 }

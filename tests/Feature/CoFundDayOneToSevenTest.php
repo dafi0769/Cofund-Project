@@ -28,7 +28,7 @@ class CoFundDayOneToSevenTest extends TestCase
 
     public function test_auth_register_verify_login_logout_and_password_reset(): void
     {
-        $register = $this->postJson('/api/register', [
+        $register = $this->postJson('/api/v1/register', [
             'name' => 'Dafi Test',
             'email' => 'dafi-test@example.com',
             'password' => 'Password123!',
@@ -38,7 +38,7 @@ class CoFundDayOneToSevenTest extends TestCase
         $user = User::where('email', 'dafi-test@example.com')->firstOrFail();
         $this->assertDatabaseHas('users', ['id' => $user->id, 'role' => 'backer']);
         $verificationToken = $user->createToken('verification-test')->plainTextToken;
-        $this->withToken($verificationToken)->postJson('/api/email/verification-notification')
+        $this->withToken($verificationToken)->postJson('/api/v1/email/verification-notification')
             ->assertOk()->assertJsonPath('success', true);
         Notification::assertSentTo($user, VerifyEmail::class);
 
@@ -48,29 +48,29 @@ class CoFundDayOneToSevenTest extends TestCase
         );
         $this->get($verifyUrl)->assertOk()->assertJsonPath('success', true);
         $this->app['auth']->forgetGuards();
-        $this->withToken($verificationToken)->postJson('/api/email/verification-notification')
+        $this->withToken($verificationToken)->postJson('/api/v1/email/verification-notification')
             ->assertOk()->assertJsonPath('message', 'Email kamu sudah terverifikasi.');
 
-        $this->postJson('/api/forgot-password', ['email' => $user->email])->assertOk();
+        $this->postJson('/api/v1/forgot-password', ['email' => $user->email])->assertOk();
         Notification::assertSentTo($user, ResetPassword::class);
 
-        $login = $this->postJson('/api/login', [
+        $login = $this->postJson('/api/v1/login', [
             'email' => 'dafi-test@example.com',
             'password' => 'Password123!',
         ])->assertOk()->assertJsonPath('token_type', 'Bearer');
 
         $token = $login->json('token');
-        $this->withToken($token)->postJson('/api/logout')->assertOk()->assertJsonPath('success', true);
+        $this->withToken($token)->postJson('/api/v1/logout')->assertOk()->assertJsonPath('success', true);
 
         $resetToken = \Illuminate\Support\Facades\Password::createToken($user);
-        $this->postJson('/api/reset-password', [
+        $this->postJson('/api/v1/reset-password', [
             'token' => $resetToken,
             'email' => $user->email,
             'password' => 'NewPassword123!',
             'password_confirmation' => 'NewPassword123!',
         ])->assertOk();
 
-        $this->postJson('/api/login', [
+        $this->postJson('/api/v1/login', [
             'email' => $user->email,
             'password' => 'NewPassword123!',
         ])->assertOk();
@@ -84,32 +84,32 @@ class CoFundDayOneToSevenTest extends TestCase
         $payload = $this->campaignPayload($category);
 
         $created = $this->actingAs($creator, 'sanctum')
-            ->postJson('/api/campaigns', $payload)
+            ->postJson('/api/v1/campaigns', $payload)
             ->assertCreated()
             ->assertJsonPath('data.status', 'draft');
         $campaignId = $created->json('data.id');
 
-        $tier = $this->postJson("/api/campaigns/{$campaignId}/tiers", [
+        $tier = $this->postJson("/api/v1/campaigns/{$campaignId}/tiers", [
             'name' => 'Early Bird', 'min_amount' => 50000, 'quota' => 2,
             'reward_description' => 'Hadiah digital',
         ])->assertCreated();
         $tierId = $tier->json('data.id');
 
-        $this->patchJson("/api/campaign-tiers/{$tierId}", ['name' => 'Early Bird Plus'])
+        $this->patchJson("/api/v1/campaign-tiers/{$tierId}", ['name' => 'Early Bird Plus'])
             ->assertOk()->assertJsonPath('data.name', 'Early Bird Plus');
-        $this->getJson("/api/campaigns/{$campaignId}/tiers")->assertOk();
-        $this->getJson("/api/campaign-tiers/{$tierId}")->assertOk();
-        $this->putJson("/api/campaigns/{$campaignId}", ['title' => 'Campaign Diperbarui'])->assertOk();
-        $this->postJson("/api/campaigns/{$campaignId}/submit")->assertOk()
+        $this->getJson("/api/v1/campaigns/{$campaignId}/tiers")->assertOk();
+        $this->getJson("/api/v1/campaign-tiers/{$tierId}")->assertOk();
+        $this->putJson("/api/v1/campaigns/{$campaignId}", ['title' => 'Campaign Diperbarui'])->assertOk();
+        $this->postJson("/api/v1/campaigns/{$campaignId}/submit")->assertOk()
             ->assertJsonPath('data.status', 'review');
 
         $this->actingAs($admin, 'sanctum')
-            ->getJson('/api/admin/campaigns/review')
+            ->getJson('/api/v1/admin/campaigns/review')
             ->assertOk()->assertJsonPath('data.total', 1);
-        $this->postJson("/api/admin/campaigns/{$campaignId}/approve")
+        $this->postJson("/api/v1/admin/campaigns/{$campaignId}/approve")
             ->assertOk()->assertJsonPath('data.status', 'active');
-        $this->getJson('/api/campaigns')->assertOk();
-        $this->getJson("/api/campaigns/{$campaignId}")->assertOk();
+        $this->getJson('/api/v1/campaigns')->assertOk();
+        $this->getJson("/api/v1/campaigns/{$campaignId}")->assertOk();
 
         // A fresh draft tier can be deleted by its owner.
         $draft = $this->makeCampaign($creator);
@@ -118,10 +118,10 @@ class CoFundDayOneToSevenTest extends TestCase
             'quota' => 1, 'remaining_quota' => 1,
         ]);
         $this->actingAs($creator, 'sanctum')
-            ->deleteJson("/api/campaign-tiers/{$draftTier->id}")->assertOk();
+            ->deleteJson("/api/v1/campaign-tiers/{$draftTier->id}")->assertOk();
 
         $deletableCampaign = $this->makeCampaign($creator);
-        $this->deleteJson("/api/campaigns/{$deletableCampaign->id}")->assertOk();
+        $this->deleteJson("/api/v1/campaigns/{$deletableCampaign->id}")->assertOk();
         $this->assertDatabaseMissing('campaigns', ['id' => $deletableCampaign->id]);
 
         $rejectedCampaign = $this->makeCampaign($creator);
@@ -129,9 +129,9 @@ class CoFundDayOneToSevenTest extends TestCase
             'campaign_id' => $rejectedCampaign->id, 'name' => 'Review Tier',
             'min_amount' => 10000, 'quota' => 0, 'remaining_quota' => 0,
         ]);
-        $this->postJson("/api/campaigns/{$rejectedCampaign->id}/submit")->assertOk();
+        $this->postJson("/api/v1/campaigns/{$rejectedCampaign->id}/submit")->assertOk();
         $this->actingAs($admin, 'sanctum')
-            ->postJson("/api/admin/campaigns/{$rejectedCampaign->id}/reject", ['note' => 'Tambahkan detail tujuan dana.'])
+            ->postJson("/api/v1/admin/campaigns/{$rejectedCampaign->id}/reject", ['note' => 'Tambahkan detail tujuan dana.'])
             ->assertOk()->assertJsonPath('data.status', 'draft')
             ->assertJsonPath('data.review_note', 'Tambahkan detail tujuan dana.');
     }
@@ -143,29 +143,29 @@ class CoFundDayOneToSevenTest extends TestCase
         $campaign = $this->makeCampaign($creator, ['status' => 'active']);
 
         $freeBacking = $this->actingAs($backer, 'sanctum')
-            ->postJson("/api/campaigns/{$campaign->id}/backings", ['amount' => 25000])
+            ->postJson("/api/v1/campaigns/{$campaign->id}/backings", ['amount' => 25000])
             ->assertCreated()->assertJsonPath('data.tier_id', null);
         $freeBackingId = $freeBacking->json('data.id');
-        $this->postJson("/api/backings/{$freeBackingId}/confirm")
+        $this->postJson("/api/v1/backings/{$freeBackingId}/confirm")
             ->assertOk()->assertJsonPath('data.status', 'completed');
 
         $tier = CampaignTier::create([
             'campaign_id' => $campaign->id, 'name' => 'Limited', 'min_amount' => 10000,
             'quota' => 1, 'remaining_quota' => 1,
         ]);
-        $tierBacking = $this->postJson("/api/campaigns/{$campaign->id}/backings", [
+        $tierBacking = $this->postJson("/api/v1/campaigns/{$campaign->id}/backings", [
             'tier_id' => $tier->id, 'amount' => 10000,
         ])->assertCreated();
         $this->assertDatabaseHas('campaign_tiers', ['id' => $tier->id, 'remaining_quota' => 0]);
-        $this->postJson("/api/campaigns/{$campaign->id}/backings", [
+        $this->postJson("/api/v1/campaigns/{$campaign->id}/backings", [
             'tier_id' => $tier->id, 'amount' => 10000,
         ])->assertStatus(409);
 
-        $this->postJson('/api/balance')->assertStatus(405);
-        $this->getJson('/api/balance')->assertOk()->assertJsonPath('success', true);
-        $this->getJson('/api/notifications')->assertOk();
+        $this->postJson('/api/v1/balance')->assertStatus(405);
+        $this->getJson('/api/v1/balance')->assertOk()->assertJsonPath('success', true);
+        $this->getJson('/api/v1/notifications')->assertOk();
         $notification = NotificationRecord::where('user_id', $backer->id)->firstOrFail();
-        $this->patchJson("/api/notifications/{$notification->id}/read")->assertOk();
+        $this->patchJson("/api/v1/notifications/{$notification->id}/read")->assertOk();
     }
 
     public function test_expiry_command_disburses_success_and_refunds_failed_campaigns(): void
@@ -225,10 +225,10 @@ class CoFundDayOneToSevenTest extends TestCase
         $campaign = $this->makeCampaign($creator, ['status' => 'active']);
         $this->makeCompletedBacking($campaign, $backer, 50000);
 
-        $this->actingAs($creator, 'sanctum')->getJson('/api/creator/dashboard')
+        $this->actingAs($creator, 'sanctum')->getJson('/api/v1/creator/dashboard')
             ->assertOk()->assertJsonPath('data.total_backers', 1)
             ->assertJsonStructure(['data' => ['daily_funding', 'campaigns' => [0 => ['progress_percentage']]]]);
-        $this->actingAs($backer, 'sanctum')->getJson('/api/backer/dashboard')
+        $this->actingAs($backer, 'sanctum')->getJson('/api/v1/backer/dashboard')
             ->assertOk()->assertJsonPath('data.total_backed', 50000)
             ->assertJsonStructure(['data' => [
                 'backings' => ['data' => [0 => ['campaign']]],
@@ -236,25 +236,25 @@ class CoFundDayOneToSevenTest extends TestCase
             ]]);
 
         $this->actingAs($admin, 'sanctum')
-            ->getJson('/api/admin/campaigns?status=active')->assertOk();
-        $this->getJson("/api/admin/campaigns/{$campaign->id}")->assertOk();
-        $this->getJson('/api/admin/users?role=backer')->assertOk();
-        $this->getJson("/api/admin/users/{$backer->id}/transactions")->assertOk();
-        $this->getJson('/api/admin/overview')->assertOk()
+            ->getJson('/api/v1/admin/campaigns?status=active')->assertOk();
+        $this->getJson("/api/v1/admin/campaigns/{$campaign->id}")->assertOk();
+        $this->getJson('/api/v1/admin/users?role=backer')->assertOk();
+        $this->getJson("/api/v1/admin/users/{$backer->id}/transactions")->assertOk();
+        $this->getJson('/api/v1/admin/overview')->assertOk()
             ->assertJsonStructure(['data' => ['campaigns_by_status', 'total_collected', 'total_platform_fee', 'new_campaigns_by_month']]);
-        $this->patchJson("/api/admin/users/{$backer->id}/status", ['status' => 'suspended'])->assertOk();
+        $this->patchJson("/api/v1/admin/users/{$backer->id}/status", ['status' => 'suspended'])->assertOk();
         $this->assertDatabaseHas('users', ['id' => $backer->id]);
         $this->assertNotNull($backer->fresh()->suspended_at);
-        $this->postJson('/api/login', ['email' => $backer->email, 'password' => 'password'])
+        $this->postJson('/api/v1/login', ['email' => $backer->email, 'password' => 'password'])
             ->assertForbidden();
-        $this->patchJson("/api/admin/users/{$backer->id}/status", ['status' => 'active'])->assertOk();
+        $this->patchJson("/api/v1/admin/users/{$backer->id}/status", ['status' => 'active'])->assertOk();
         $this->assertNull($backer->fresh()->suspended_at);
 
         $forceFailCampaign = $this->makeCampaign($creator, [
             'status' => 'active', 'target_amount' => 200000, 'collected_amount' => 50000,
         ]);
         $forceBacking = $this->makeCompletedBacking($forceFailCampaign, $backer, 50000);
-        $this->postJson("/api/admin/campaigns/{$forceFailCampaign->id}/force-fail")
+        $this->postJson("/api/v1/admin/campaigns/{$forceFailCampaign->id}/force-fail")
             ->assertOk()->assertJsonPath('data.status', 'failed');
         $this->assertDatabaseHas('backings', ['id' => $forceBacking->id, 'status' => 'refunded']);
     }

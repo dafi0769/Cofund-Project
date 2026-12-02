@@ -22,7 +22,7 @@ class AdminController extends Controller
             ->oldest('created_at')
             ->paginate(20);
 
-        return response()->json(['success' => true, 'data' => $campaigns]);
+        return response()->json(['success' => true, 'message' => 'Antrean review campaign berhasil diambil.', 'data' => $campaigns]);
     }
 
     public function creatorUpgradeRequests(Request $request)
@@ -45,7 +45,7 @@ class AdminController extends Controller
             ])
             ->paginate(20);
 
-        return response()->json(['success' => true, 'data' => $requests]);
+        return response()->json(['success' => true, 'message' => 'Daftar permintaan upgrade creator berhasil diambil.', 'data' => $requests]);
     }
 
     public function approveCreatorUpgradeRequest(int $upgradeRequestId)
@@ -95,13 +95,14 @@ class AdminController extends Controller
             ->latest('created_at')
             ->paginate(20);
 
-        return response()->json(['success' => true, 'data' => $campaigns]);
+        return response()->json(['success' => true, 'message' => 'Daftar campaign admin berhasil diambil.', 'data' => $campaigns]);
     }
 
     public function campaignDetail(Campaign $campaign)
     {
         return response()->json([
             'success' => true,
+            'message' => 'Detail campaign admin berhasil diambil.',
             'data' => $campaign->load([
                 'user:id,name,email',
                 'category:id,name,slug',
@@ -158,7 +159,7 @@ class AdminController extends Controller
             ->latest('created_at')
             ->paginate(20);
 
-        return response()->json(['success' => true, 'data' => $users]);
+        return response()->json(['success' => true, 'message' => 'Daftar user berhasil diambil.', 'data' => $users]);
     }
 
     public function updateUserStatus(Request $request, User $user)
@@ -194,6 +195,7 @@ class AdminController extends Controller
 
         return response()->json([
             'success' => true,
+            'message' => 'Riwayat transaksi user berhasil diambil.',
             'user' => $user->only(['id', 'name', 'email', 'role']),
             'data' => $transactions,
         ]);
@@ -221,6 +223,7 @@ class AdminController extends Controller
 
         return response()->json([
             'success' => true,
+            'message' => 'Ringkasan admin berhasil diambil.',
             'data' => [
                 'campaigns_by_status' => collect(['draft', 'review', 'active', 'success', 'failed'])
                     ->mapWithKeys(fn ($status) => [$status => (int) ($campaignStatuses[$status] ?? 0)]),

@@ -17,6 +17,7 @@ class CampaignTierController extends Controller
 
         return response()->json([
             'success' => true,
+            'message' => 'Daftar tier berhasil diambil.',
             'data' => $campaign->tiers()->orderBy('min_amount')->get(),
         ]);
     }
@@ -25,7 +26,7 @@ class CampaignTierController extends Controller
     {
         $this->ensureCampaignIsVisible($request, $campaignTier->campaign);
 
-        return response()->json(['success' => true, 'data' => $campaignTier]);
+        return response()->json(['success' => true, 'message' => 'Detail tier berhasil diambil.', 'data' => $campaignTier]);
     }
 
     public function store(Request $request, Campaign $campaign)
@@ -89,6 +90,7 @@ class CampaignTierController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Tier berhasil dihapus.',
+            'data' => null,
         ]);
     }
 
